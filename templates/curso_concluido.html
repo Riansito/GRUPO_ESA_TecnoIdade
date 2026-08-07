@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecnoIdade - Curso Concluído</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --dark-green: #2E7D32;
+            --gold: #FFD700;
+            --text-dark: #2a333d;
+            --bg-light: #E8F5E9;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 414px;
+            min-height: 100vh; height: 100%; margin: 0 auto;
+            background-color: var(--bg-light);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden; /* Hide confetti overflow */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Confetti Animation */
+        .confetti-container {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #f2d74e;
+            animation: fall linear infinite;
+        }
+        .confetti:nth-child(1) { left: 10%; background-color: #4CAF50; animation-duration: 3s; animation-delay: 0s; }
+        .confetti:nth-child(2) { left: 20%; background-color: #323dff; animation-duration: 4s; animation-delay: 0.5s; }
+        .confetti:nth-child(3) { left: 30%; background-color: #FF5722; animation-duration: 2.5s; animation-delay: 1s; }
+        .confetti:nth-child(4) { left: 40%; background-color: #FFD700; animation-duration: 3.5s; animation-delay: 0.2s; }
+        .confetti:nth-child(5) { left: 50%; background-color: #E91E63; animation-duration: 3s; animation-delay: 1.5s; }
+        .confetti:nth-child(6) { left: 60%; background-color: #4CAF50; animation-duration: 4s; animation-delay: 0.8s; }
+        .confetti:nth-child(7) { left: 70%; background-color: #9C27B0; animation-duration: 2.8s; animation-delay: 0.3s; }
+        .confetti:nth-child(8) { left: 80%; background-color: #FF5722; animation-duration: 3.2s; animation-delay: 1.2s; }
+        .confetti:nth-child(9) { left: 90%; background-color: #323dff; animation-duration: 3.8s; animation-delay: 0.6s; }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(896px) rotate(360deg); opacity: 0; }
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .btn-back {
+            background-color: var(--white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .btn-back svg { width: 24px; height: 24px; }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* Trophy Animation */
+        .trophy-wrapper {
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .trophy-circle {
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(135deg, #FFD700, #FDB931);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+            position: relative;
+        }
+
+        /* Glowing effect behind trophy */
+        .trophy-circle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            filter: blur(20px);
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        .trophy-icon {
+            font-size: 80px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .title-gradient {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #4CAF50, #1b5e20);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .message-card {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .message-card p {
+            font-size: 16px;
+            color: #555;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .message-card span {
+            color: var(--primary-green);
+            font-weight: 900;
+        }
+
+        .btn-home {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 900;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+            display: block;
+            width: calc(100% - 40px);
+            margin: 0 20px 40px 20px;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+        
+        .btn-home:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-share {
+            background-color: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            text-align: center;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: calc(100% - 40px);
+            margin: 0 20px 20px 20px;
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-share:active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+        
+        .btn-share svg { width: 22px; height: 22px; }
+
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        
+        <!-- Confetti Background -->
+        <div class="confetti-container">
+            <div class="confetti"></div>
+            <div class="confetti" style="border-radius: 50%;"></div>
+            <div class="confetti"></div>
+            <div class="confetti" style="border-radius: 50%;"></div>
+            <div class="confetti"></div>
+            <div class="confetti" style="border-radius: 50%;"></div>
+            <div class="confetti"></div>
+            <div class="confetti" style="border-radius: 50%;"></div>
+            <div class="confetti"></div>
+        </div>
+
+        <div class="header-top">
+            <a href="{{ url_for('progresso') }}" class="btn-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </a>
+        </div>
+
+        <div class="content-area">
+            
+            <div class="trophy-wrapper">
+                <div class="trophy-circle">
+                    <div class="trophy-icon">🏆</div>
+                </div>
+            </div>
+
+            <h1 class="title-gradient">Parabéns!</h1>
+            
+            <h2 class="subtitle">Curso{% if curso %} de {{ curso }}{% endif %} concluído<br>com sucesso!</h2>
+
+            <div class="message-card">
+                <p>Você deu mais um grande passo no mundo da tecnologia. <span>Estamos muito orgulhosos de você!</span> Continue aprendendo com o TecnoIdade.</p>
+            </div>
+            
+        </div>
+
+        <button onclick="shareCourse()" class="btn-share">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            Compartilhar Conquista
+        </button>
+
+        <a href="{{ url_for('home') }}" class="btn-home">Voltar para a tela inicial</a>
+
+    </div>
+
+    <script>
+        function shareCourse() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'TecnoIdade - Curso Concluído',
+                    text: 'Acabei de concluir {% if curso %}o curso de {{ curso }}{% else %}um curso{% endif %} no aplicativo TecnoIdade!',
+                    url: 'https://tecnoidade.com' // Example URL or window.location.href
+                })
+                .then(() => console.log('Successful share'))
+                .catch((error) => console.log('Error sharing', error));
+            } else {
+                alert('Compartilhamento não suportado neste dispositivo/navegador.');
+            }
+        }
+    </script>
+</body>
+</html>
